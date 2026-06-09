@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DESPERTE — Página de Vendas · Dra. Aline Isnardi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #06050A;
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.07);
+    --text: #F0EEF8;
+    --muted: rgba(240,238,248,0.55);
+    --gold: #C8A84B;
+    --gold2: #E2C97A;
+    --rose: #D4826A;
+    --purple: #9B7EF5;
+    --green: #2EC99B;
+    --red-soft: #E05C5C;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn   { from{opacity:0}to{opacity:1} }
+  @keyframes pulse    { 0%,100%{box-shadow:0 0 0 0 rgba(200,168,75,0.45)}60%{box-shadow:0 0 0 18px rgba(200,168,75,0)} }
+  @keyframes shimmer  { 0%{background-position:-400px 0}100%{background-position:400px 0} }
+  @keyframes float    { 0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)} }
+
+  /* ── UTILS ── */
+  .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* gold text */
+  .gold { color: var(--gold); }
+  .rose { color: var(--rose); }
+  .green { color: var(--green); }
+  em.style { font-style: italic; color: var(--gold); font-family: 'Cormorant Garamond', serif; }
+
+  /* ══════════════════════════════
+     1. TOPO — BARRA DE URGÊNCIA
+  ══════════════════════════════ */
+  .urgency-bar {
+    background: linear-gradient(90deg, #7C3F00, #C8A84B, #7C3F00);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════
+     2. HERO
+  ══════════════════════════════ */
+  .hero {
+    padding: 80px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 500px;
+    background: radial-gradient(ellipse, rgba(155,126,245,0.14) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(155,126,245,0.1);
+    border: 1px solid rgba(155,126,245,0.25);
+    border-radius: 50px;
+    padding: 7px 20px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 800; line-height: 1.07;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero-headline .highlight {
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-subheadline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3.5vw, 30px);
+    font-style: italic; font-weight: 400;
+    color: var(--rose);
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-desc {
+    font-size: clamp(15px, 2vw, 17px);
+    font-weight: 300;
+    color: rgba(240,238,248,0.75);
+    max-width: 580px; margin: 0 auto 40px;
+    line-height: 1.8;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .hero-desc strong { color: var(--text); font-weight: 600; }
+
+  /* ── CTA BUTTON ── */
+  .btn-primary {
+    display: inline-block;
+    padding: 20px 52px;
+    background: var(--gold);
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: none; border-radius: 6px;
+    cursor: pointer; text-decoration: none;
+    animation: pulse 2.5s infinite;
+    transition: transform 0.2s, opacity 0.2s;
+    line-height: 1.3;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.01); opacity: 0.92; }
+  .btn-primary small {
+    display: block; font-size: 11px; font-weight: 500;
+    letter-spacing: 0; text-transform: none;
+    margin-top: 4px; opacity: 0.7;
+  }
+  .btn-secondary {
+    display: inline-block;
+    padding: 18px 48px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(200,168,75,0.1); transform: translateY(-2px); }
+
+  .cta-sub {
+    display: block; margin-top: 14px;
+    font-size: 12px; color: var(--muted);
+    font-weight: 300;
+  }
+  .cta-sub span { color: var(--green); font-weight: 600; }
+
+  /* ══════════════════════════════
+     2B. VÍDEO DE VENDAS
+  ══════════════════════════════ */
+  .video-section {
+    padding: 0 24px 80px;
+    position: relative; z-index: 1;
+  }
+  .video-wrap {
+    max-width: 720px; margin: 0 auto;
+    position: relative;
+  }
+  .video-label {
+    text-align: center;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .video-label-line { width: 28px; height: 1px; background: var(--gold); }
+  .video-container {
+    position: relative;
+    width: 100%; padding-bottom: 56.25%; /* 16:9 */
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(200,168,75,0.25);
+    box-shadow: 0 0 60px rgba(200,168,75,0.08), 0 32px 80px rgba(0,0,0,0.6);
+  }
+  .video-container iframe,
+  .video-container video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  /* PLACEHOLDER — exibido enquanto não há vídeo */
+  .video-placeholder {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #1a1008 0%, #0d0a06 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px;
+    cursor: pointer;
+  }
+  .video-play-btn {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #000;
+    box-shadow: 0 0 0 12px rgba(200,168,75,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .video-placeholder:hover .video-play-btn {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 20px rgba(200,168,75,0.1);
+  }
+  .video-placeholder-text {
+    font-size: 13px; font-weight: 500;
+    color: rgba(240,238,248,0.5); letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .video-placeholder-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-style: italic;
+    color: var(--gold2);
+  }
+  .video-sub {
+    text-align: center; margin-top: 14px;
+    font-size: 12px; color: var(--muted); font-weight: 300;
+  }
+  .video-sub span { color: var(--gold); font-weight: 600; }
+
+  /* ══════════════════════════════
+     3. PROBLEMA — DOR
+  ══════════════════════════════ */
+  .pain-section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.015);
+  }
+  .section-eyebrow {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--gold); }
+  .eyebrow-text {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 800; line-height: 1.12;
+    letter-spacing: -0.5px;
+    text-align: center; margin-bottom: 48px;
+  }
+  .pain-list { display: flex; flex-direction: column; gap: 16px; }
+  .pain-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 24px;
+    transition: border-color 0.3s;
+  }
+  .pain-item:hover { border-color: rgba(212,130,106,0.3); }
+  .pain-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .pain-text { font-size: 15px; font-weight: 400; line-height: 1.65; color: rgba(240,238,248,0.8); }
+  .pain-text strong { color: var(--text); font-weight: 600; }
+
+  /* ══════════════════════════════
+     4. PROMESSA
+  ══════════════════════════════ */
+  .promise-section {
+    padding: 80px 0;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .promise-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 500px;
+    background: radial-gradient(ellipse, rgba(200,168,75,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .promise-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-style: italic; font-weight: 400;
+    line-height: 1.4; color: var(--gold2);
+    max-width: 600px; margin: 0 auto 24px;
+    position: relative; z-index: 1;
+  }
+  .promise-quote::before {
+    content: '"';
+    font-size: 80px; color: rgba(200,168,75,0.15);
+    position: absolute; top: -20px; left: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+  }
+  .promise-desc {
+    font-size: 16px; font-weight: 300;
+    color: var(--muted); max-width: 500px;
+    margin: 0 auto; line-height: 1.8;
+    position: relative; z-index: 1;
+  }
+
+  /* ══════════════════════════════
+     5. O QUE É
+  ══════════════════════════════ */
+  .product-section { padding: 80px 0; }
+  .product-intro {
+    font-size: 17px; font-weight: 300; line-height: 1.85;
+    color: rgba(240,238,248,0.8); margin-bottom: 40px;
+    text-align: center;
+  }
+  .product-intro strong { color: var(--text); font-weight: 600; }
+
+  /* ── MÓDULOS ── */
+  .modules { display: flex; flex-direction: column; gap: 16px; }
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 28px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .module-card:hover { border-color: rgba(200,168,75,0.25); transform: translateX(4px); }
+  .module-num {
+    flex-shrink: 0;
+    width: 52px; height: 52px; border-radius: 12px;
+    background: rgba(200,168,75,0.1);
+    border: 1px solid rgba(200,168,75,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 800; color: var(--gold);
+  }
+  .module-body { flex: 1; }
+  .module-time {
+    font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .module-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 8px; line-height: 1.2;
+  }
+  .module-desc {
+    font-size: 14px; font-weight: 300;
+    color: rgba(240,238,248,0.7); line-height: 1.7; margin-bottom: 10px;
+  }
+  .module-delivery {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(46,201,155,0.08);
+    border: 1px solid rgba(46,201,155,0.2);
+    border-radius: 50px; padding: 5px 14px;
+    font-size: 12px; font-weight: 500; color: var(--green);
+  }
+  .module-feeling {
+    display: block; margin-top: 10px;
+    font-size: 13px; font-style: italic;
+    color: rgba(200,168,75,0.7); font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ══════════════════════════════
+     6. BÔNUS
+  ══════════════════════════════ */
+  .bonus-section {
+    padding: 80px 0;
+    background: rgba(255,255,255,0.018);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .bonus-grid { display: flex; flex-direction: column; gap: 14px; }
+  .bonus-card {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .bonus-card::before {
+    content: 'BÔNUS';
+    position: absolute; top: 14px; right: 16px;
+    font-size: 8px; font-weight: 800; letter-spacing: 2px;
+    color: var(--gold); opacity: 0.5;
+  }
+  .bonus-card:hover { border-color: rgba(200,168,75,0.3); }
+  .bonus-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; animation: float 5s ease-in-out infinite; }
+  .bonus-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .bonus-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+  .bonus-value { font-size: 11px; font-weight: 700; color: var(--gold); margin-top: 6px; }
+
+  /* ══════════════════════════════
+     7. QUEM É
+  ══════════════════════════════ */
+  .about-section { padding: 80px 0; }
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px 36px;
+    display: flex; gap: 28px; align-items: flex-start;
+  }
+  @media(max-width:560px){ .about-card{ flex-direction: column; align-items: center; text-align: center; gap: 20px; } }
+  .about-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(200,168,75,0.3), rgba(212,130,106,0.3));
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; flex-shrink: 0;
+    /* Troque por: <img src="URL_FOTO" style="width:100%;height:100%;object-fit:cover;border-radius:50%"/> */
+  }
+  .about-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .about-title { font-size: 12px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .about-bio { font-size: 15px; font-weight: 300; line-height: 1.8; color: rgba(240,238,248,0.75); margin-bottom: 16px; }
+  .about-creds { display: flex; flex-direction: column; gap: 8px; }
+  .about-cred { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(240,238,248,0.7); }
+  .about-cred-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* ══════════════════════════════
+     8. PARA QUEM É / NÃO É
+  ══════════════════════════════ */
+  .fit-section { padding: 80px 0; }
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:560px){ .fit-grid{ grid-template-columns: 1fr; } }
+  .fit-card {
+    border-radius: 16px; padding: 24px 22px;
+  }
+  .fit-card.yes { background: rgba(46,201,155,0.06); border: 1px solid rgba(46,201,155,0.2); }
+  .fit-card.no  { background: rgba(224,92,92,0.06);  border: 1px solid rgba(224,92,92,0.2); }
+  .fit-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .fit-card.yes .fit-title { color: var(--green); }
+  .fit-card.no  .fit-title { color: var(--red-soft); }
+  .fit-items { display: flex; flex-direction: column; gap: 10px; }
+  .fit-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; font-weight: 300;
+    color: rgba(240,238,248,0.75); line-height: 1.5;
+  }
+  .fit-item::before { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .fit-card.yes .fit-item::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .fit-card.no  .fit-item::before { content: '✗'; color: var(--red-soft); font-weight: 700; }
+
+  /* ══════════════════════════════
+     9. DEPOIMENTOS
+  ══════════════════════════════ */
+  .testi-section { padding: 80px 0; background: rgba(255,255,255,0.018); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .testi-grid { display: flex; flex-direction: column; gap: 16px; }
+  .testi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 26px;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(200,168,75,0.2); }
+  .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic; font-weight: 400;
+    line-height: 1.7; color: rgba(240,238,248,0.85);
+    margin-bottom: 18px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(200,168,75,0.3), rgba(155,126,245,0.3));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: var(--gold);
+    font-family: 'Syne', sans-serif; flex-shrink: 0;
+  }
+  .testi-name { font-size: 14px; font-weight: 600; }
+  .testi-role { font-size: 11px; color: var(--muted); }
+
+  /* ══════════════════════════════
+     10. PREÇO
+  ══════════════════════════════ */
+  .price-section { padding: 80px 0; text-align: center; }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid rgba(200,168,75,0.25);
+    border-radius: 20px; padding: 48px 36px;
+    max-width: 480px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .price-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--gold), var(--purple));
+  }
+  .price-label { font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .price-product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+    margin-bottom: 28px; line-height: 1.2;
+  }
+  .price-includes { text-align: left; margin-bottom: 32px; display: flex; flex-direction: column; gap: 10px; }
+  .price-include-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 400; color: rgba(240,238,248,0.8);
+  }
+  .price-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(46,201,155,0.15);
+    border: 1px solid rgba(46,201,155,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--green); flex-shrink: 0; font-weight: 700;
+  }
+  .price-de {
+    font-size: 14px; color: var(--muted); text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+  .price-por { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .price-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 56px; font-weight: 800; color: var(--gold);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .price-value span { font-size: 22px; font-weight: 400; vertical-align: top; margin-top: 10px; display: inline-block; }
+  .price-parcel { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  .price-guarantee {
+    margin-top: 20px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(46,201,155,0.06);
+    border: 1px solid rgba(46,201,155,0.15);
+    border-radius: 10px; padding: 14px 16px;
+    font-size: 13px; color: rgba(240,238,248,0.7); text-align: left;
+  }
+  .price-guarantee-icon { font-size: 22px; flex-shrink: 0; }
+
+  /* ══════════════════════════════
+     11. FAQ
+  ══════════════════════════════ */
+  .faq-section { padding: 80px 0; }
+  .faq-list { display: flex; flex-direction: column; gap: 2px; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .faq-item:hover { border-color: rgba(200,168,75,0.2); }
+  .faq-q {
+    width: 100%; text-align: left;
+    background: var(--surface);
+    border: none; cursor: pointer;
+    padding: 20px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600; color: var(--text);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .faq-q-icon { font-size: 18px; color: var(--gold); flex-shrink: 0; transition: transform 0.3s; }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    background: rgba(255,255,255,0.02);
+  }
+  .faq-a-inner { padding: 0 24px 20px; font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.75; }
+  .faq-item.open .faq-a { max-height: 300px; }
+  .faq-item.open .faq-q-icon { transform: rotate(45deg); }
+
+  /* ══════════════════════════════
+     12. CTA FINAL
+  ══════════════════════════════ */
+  .final-cta {
+    padding: 100px 24px;
+    text-align: center;
+    position: relative; overflow: hidden;
+    border-top: 1px solid var(--border);
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse, rgba(200,168,75,0.09) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .final-cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.5px; margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .final-cta-sub {
+    font-size: 16px; font-weight: 300;
+    color: var(--muted); max-width: 480px;
+    margin: 0 auto 40px; line-height: 1.8;
+    position: relative; z-index: 1;
+  }
+
+  /* ══════════════════════════════
+     FOOTER
+  ══════════════════════════════ */
+  footer {
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .footer-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+  .footer-sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-legal { font-size: 11px; color: rgba(240,238,248,0.25); line-height: 1.7; max-width: 500px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- ══ 1. URGÊNCIA ══ -->
+<div class="urgency-bar">
+  🔥 Oferta de lançamento · R$ 397 · Vagas limitadas · Acesso imediato
+</div>
+
+<!-- ══ 2. HERO ══ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-tag">✝ Para mulheres que têm tudo — e sentem que falta algo</div>
+    <h1 class="hero-headline">
+      Descubra o que está<br>
+      <span class="highlight">travando seu prazer,<br>seu casamento e seu faturamento</span>
+    </h1>
+    <div class="hero-subheadline">Em menos de 2 horas, você passa do "algo está errado"<br>para "agora eu sei o que fazer."</div>
+    <p class="hero-desc">
+      Você trabalha, cuida do marido, do negócio, da casa — e no fundo sente que <strong>falta prazer, conexão e leveza.</strong> Não é falta de esforço. É um bloqueio. E ele tem nome, tem origem e tem solução.
+    </p>
+    <a href="#preco" class="btn-primary">
+      QUERO DESCOBRIR MEU BLOQUEIO AGORA
+      <small>Acesso imediato · 100% online</small>
+    </a>
+    <span class="cta-sub">🔒 Pagamento seguro · <span>7 dias de garantia</span> · Parcele em até 12x</span>
+  </div>
+</section>
+
+<!-- ══ 2B. VÍDEO DE VENDAS ══ -->
+<section class="video-section">
+  <div class="video-wrap">
+    <div class="video-label">
+      <div class="video-label-line"></div>
+      Assista antes de decidir
+      <div class="video-label-line"></div>
+    </div>
+    <div class="video-container">
+
+      <!--
+      ════════════════════════════════════════════════════
+      OPÇÃO 1 — Vídeo do YouTube (recomendado)
+      Troque XXXXXXXXXX pelo ID do seu vídeo no YouTube
+      Ex: https://www.youtube.com/watch?v=XXXXXXXXXX
+      ════════════════════════════════════════════════════
+      <iframe
+        src="https://www.youtube.com/embed/XXXXXXXXXX?rel=0&modestbranding=1&autoplay=0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      -->
+
+      <!--
+      ════════════════════════════════════════════════════
+      OPÇÃO 2 — Vídeo do Vimeo
+      Troque XXXXXXXXX pelo ID do seu vídeo no Vimeo
+      ════════════════════════════════════════════════════
+      <iframe
+        src="https://player.vimeo.com/video/XXXXXXXXX?color=C8A84B&title=0&byline=0&portrait=0"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      -->
+
+      <!--
+      ════════════════════════════════════════════════════
+      OPÇÃO 3 — Vídeo da Hotmart (Área de membros)
+      Cole o código embed fornecido pela Hotmart aqui
+      ════════════════════════════════════════════════════
+      -->
+
+      <!-- PLACEHOLDER — remova esse bloco quando inserir o vídeo real -->
+      <div class="video-placeholder">
+        <div class="video-play-btn">▶</div>
+        <div class="video-placeholder-name">Dra. Aline Isnardi</div>
+        <div class="video-placeholder-text">Cole seu vídeo de vendas aqui</div>
+      </div>
+
+    </div>
+    <p class="video-sub">⏱ <span>Assista até o final</span> — Dra. Aline tem algo importante para te contar.</p>
+  </div>
+</section>
+
+<!-- ══ 3. DOR ══ -->
+<section class="pain-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Você se identifica?</span><div class="eyebrow-line"></div></div>
+    <h2 class="section-title reveal">Se você chegou até aqui,<br><em class="style">uma dessas frases é sua</em></h2>
+    <div class="pain-list">
+      <div class="pain-item reveal"><span class="pain-icon">💔</span><p class="pain-text">Você <strong>perdeu o desejo</strong> — não sabe bem quando foi, mas hoje o sexo é mais uma obrigação do que prazer. E isso pesa.</p></div>
+      <div class="pain-item reveal"><span class="pain-icon">😶‍🌫️</span><p class="pain-text">Você <strong>cuida de todo mundo</strong> — marido, filhos, clientes — e no final do dia não sobra nada pra você. Nem energia, nem presença, nem vontade.</p></div>
+      <div class="pain-item reveal"><span class="pain-icon">📉</span><p class="pain-text">Seu negócio <strong>não cresce do jeito que deveria.</strong> Você se esforça demais, fatura de menos — e sente que tem um teto invisível que não consegue furar.</p></div>
+      <div class="pain-item reveal"><span class="pain-icon">🔇</span><p class="pain-text">Você e seu marido <strong>vivem lado a lado como sócios.</strong> Tem respeito, tem rotina — mas a conexão real sumiu. E você não sabe como trazer de volta.</p></div>
+      <div class="pain-item reveal"><span class="pain-icon">😔</span><p class="pain-text">Tem uma <strong>voz que sussurra</strong> que você deveria estar melhor do que está. Mais leve. Mais realizada. Mais presente. Mas você não sabe por onde começar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 4. PROMESSA ══ -->
+<section class="promise-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">A virada</span><div class="eyebrow-line"></div></div>
+    <div class="promise-quote reveal">
+      Não é falta de esforço. Não é defeito seu. É um bloqueio — e ele tem raiz, tem padrão e tem saída.
+    </div>
+    <p class="promise-desc reveal">
+      O DESPERTE foi criado para levar você do <strong style="color:var(--text)">inconsciente para o consciente</strong> — em 3 eixos ao mesmo tempo: seu corpo, seu casamento e seu negócio. Porque os três estão conectados. E o nó está no mesmo lugar.
+    </p>
+  </div>
+</section>
+
+<!-- ══ 5. O QUE É ══ -->
+<section class="product-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">O produto</span><div class="eyebrow-line"></div></div>
+    <h2 class="section-title reveal">
+      DESPERTE<br><span class="gold" style="font-size:0.75em;font-weight:400;font-family:'Cormorant Garamond',serif;font-style:italic">Diagnóstico e Desbloqueio em 3 Dimensões</span>
+    </h2>
+    <p class="product-intro reveal">
+      Um diagnóstico ativo — <strong>não é um curso teórico</strong>, não é uma aula motivacional. É uma experiência guiada de menos de 2 horas que entrega <strong>alívio real e clareza imediata.</strong>
+    </p>
+    <div class="modules">
+      <div class="module-card reveal">
+        <div class="module-num">0</div>
+        <div class="module-body">
+          <div class="module-time">20 min · Abertura</div>
+          <div class="module-title">Diagnóstico Guiado nos 3 Eixos</div>
+          <div class="module-desc">Você responde um autodiagnóstico estruturado em corpo/sexualidade, casamento e negócio. Termina sabendo exatamente onde está o nó principal da sua vida.</div>
+          <span class="module-delivery">📌 Entrega: Mapa do seu bloqueio principal</span>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-num">1</div>
+        <div class="module-body">
+          <div class="module-time">25 min · Corpo</div>
+          <div class="module-title">O Bloqueio que Está no Corpo</div>
+          <div class="module-desc">Você entende — talvez pela primeira vez — por que o corpo "desligou". A conexão entre tensão pélvica, sobrecarga emocional e desconexão sexual, explicada com clareza clínica.</div>
+          <span class="module-delivery">📌 Entrega: 1 exercício de reconexão corporal</span>
+          <span class="module-feeling">"Eu não sou quebrada. Tem uma razão para isso."</span>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-num">2</div>
+        <div class="module-body">
+          <div class="module-time">25 min · Casamento</div>
+          <div class="module-title">O Bloqueio que Está no Casamento</div>
+          <div class="module-desc">Você identifica o padrão inconsciente que está drenando o casamento — mãe do marido, heroína, mulher que aguenta tudo. Vê como esse padrão nasceu e o que ele custa para você.</div>
+          <span class="module-delivery">📌 Entrega: Roteiro de conversa guiada com o marido</span>
+          <span class="module-feeling">"Não é culpa dele. Não é culpa minha. Tem saída."</span>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-num">3</div>
+        <div class="module-body">
+          <div class="module-time">25 min · Negócio</div>
+          <div class="module-title">O Bloqueio que Está no Negócio</div>
+          <div class="module-desc">Você percebe como a sobrecarga profissional alimenta o bloqueio sexual e conjugal — e vice-versa. Identifica o padrão de trabalho que esgota e qual crença está por trás dele.</div>
+          <span class="module-delivery">📌 Entrega: Mapa do gargalo do negócio + o que destravar primeiro</span>
+          <span class="module-feeling">"Meu negócio e meu casamento estão conectados. Agora entendo."</span>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-num">4</div>
+        <div class="module-body">
+          <div class="module-time">10 min · Próximo Passo</div>
+          <div class="module-title">O Que É Possível do Outro Lado</div>
+          <div class="module-desc">Dra. Aline apresenta com autoridade o que acontece quando os 3 bloqueios são trabalhados em profundidade. Você sai com clareza, alívio — e desejo de ir mais fundo.</div>
+          <span class="module-delivery">📌 Entrega: Visão clara do seu próximo passo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 6. BÔNUS ══ -->
+<section class="bonus-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Incluído no DESPERTE</span><div class="eyebrow-line"></div></div>
+    <h2 class="section-title reveal">Bônus <em class="style">que amplificam</em> sua transformação</h2>
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <span class="bonus-icon">🎧</span>
+        <div>
+          <div class="bonus-title">Áudio meditativo guiado — 10 min</div>
+          <div class="bonus-desc">"Reconexão com seu corpo e seu desejo" — para ouvir no dia que terminar o módulo 1. Um ritual de retorno a si mesma.</div>
+          <div class="bonus-value">Valor: R$ 97 · GRÁTIS para você</div>
+        </div>
+      </div>
+      <div class="bonus-card reveal">
+        <span class="bonus-icon">📄</span>
+        <div>
+          <div class="bonus-title">PDF: Os 7 sinais de que seu corpo está pedindo socorro</div>
+          <div class="bonus-desc">E o que fazer em cada um deles — um guia prático com linguagem clínica acessível, para você reconhecer e agir.</div>
+          <div class="bonus-value">Valor: R$ 67 · GRÁTIS para você</div>
+        </div>
+      </div>
+      <div class="bonus-card reveal">
+        <span class="bonus-icon">🎙️</span>
+        <div>
+          <div class="bonus-title">Aula ao vivo mensal de perguntas e respostas</div>
+          <div class="bonus-desc">Uma vez por mês, Dra. Aline abre ao vivo para responder dúvidas das alunas. Você não fica sozinha depois do diagnóstico.</div>
+          <div class="bonus-value">Valor: R$ 197 · GRÁTIS por 1 mês</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 7. SOBRE A DRA. ALINE ══ -->
+<section class="about-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Quem criou o DESPERTE</span><div class="eyebrow-line"></div></div>
+    <div class="about-card reveal">
+      <div class="about-avatar">👩‍⚕️</div>
+      <div>
+        <div class="about-name">Dra. Aline Isnardi</div>
+        <div class="about-title">Sexóloga · Fisioterapeuta · CEO Instituto AI</div>
+        <p class="about-bio">Cristã, esposa e CEO do Instituto AI em Alphaville. Há mais de uma década dedicada a entender por que mulheres que têm tudo sentem que falta algo — e a criar caminhos reais de saída.</p>
+        <p class="about-bio">O DESPERTE não é teoria. É o destilado de centenas de atendimentos clínicos que mostram sempre os mesmos 3 bloqueios — no corpo, no casamento e no negócio — operando ao mesmo tempo, na mesma pessoa.</p>
+        <div class="about-creds">
+          <div class="about-cred"><div class="about-cred-dot"></div>Mestre em Fisioterapia</div>
+          <div class="about-cred"><div class="about-cred-dot"></div>Especialista em Terapia Cognitiva Sexual</div>
+          <div class="about-cred"><div class="about-cred-dot"></div>Sexóloga certificada</div>
+          <div class="about-cred"><div class="about-cred-dot"></div>✝ Fé cristã como fundação do método</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 8. PARA QUEM É / NÃO É ══ -->
+<section class="fit-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Seja honesta</span><div class="eyebrow-line"></div></div>
+    <h2 class="section-title reveal">O DESPERTE é <em class="style">para você?</em></h2>
+    <div class="fit-grid">
+      <div class="fit-card yes reveal">
+        <div class="fit-title">✅ É para você se...</div>
+        <div class="fit-items">
+          <div class="fit-item">Você é casada e sente distância emocional ou sexual do marido</div>
+          <div class="fit-item">Você tem um negócio mas sente que não cresce como poderia</div>
+          <div class="fit-item">Você cuida de todo mundo e raramente de si mesma</div>
+          <div class="fit-item">Você tem fé e quer crescer sem abrir mão dos seus valores</div>
+          <div class="fit-item">Você quer clareza rápida — não mais teoria, mas ação</div>
+        </div>
+      </div>
+      <div class="fit-card no reveal">
+        <div class="fit-title">❌ Não é para você se...</div>
+        <div class="fit-items">
+          <div class="fit-item">Você está em crise conjugal aguda que exige terapia urgente</div>
+          <div class="fit-item">Você não tem negócio nem pretende ter</div>
+          <div class="fit-item">Você quer fórmula mágica sem nenhum envolvimento real</div>
+          <div class="fit-item">Você busca conteúdo sem base científica ou cristã</div>
+          <div class="fit-item">Você já tem todo o autoconhecimento que precisa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9. DEPOIMENTOS ══ -->
+<section class="testi-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Resultados reais</span><div class="eyebrow-line"></div></div>
+    <h2 class="section-title reveal">O que dizem as <em class="style">alunas</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Fiz o diagnóstico em uma tarde e chorei no módulo 2. Nunca tinha nomeado esse padrão de 'heroína' que eu vivia no casamento. Saí com o roteiro de conversa com meu marido e fizemos essa conversa naquela semana. Mudou algo que estava parado há anos."</p>
+        <div class="testi-author"><div class="testi-avatar">M</div><div><div class="testi-name">Mariana F.</div><div class="testi-role">Nutricionista · SP</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Eu sabia que meu faturamento e meu casamento tinham alguma conexão, mas nunca consegui ver exatamente onde. O módulo 3 foi a ficha que caiu. Em menos de 30 minutos entendi o que estava travando os dois ao mesmo tempo."</p>
+        <div class="testi-author"><div class="testi-avatar">C</div><div><div class="testi-name">Camila R.</div><div class="testi-role">Terapeuta · BH</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O áudio de reconexão corporal do bônus virou ritual da minha semana. Antes eu nem sabia o que estava sentindo no próprio corpo. Agora consigo identificar e trabalhar. É simples e profundo ao mesmo tempo."</p>
+        <div class="testi-author"><div class="testi-avatar">T</div><div><div class="testi-name">Tatiana S.</div><div class="testi-role">Médica · RJ</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10. PREÇO ══ -->
+<section class="price-section" id="preco">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Investimento</span><div class="eyebrow-line"></div></div>
+    <h2 class="section-title reveal">Tudo isso por <em class="style">muito menos</em><br>do que você imagina</h2>
+    <div class="price-card reveal">
+      <div class="price-label">✝ DESPERTE — Diagnóstico & Desbloqueio</div>
+      <div class="price-product-name">4 módulos + 3 bônus +<br>Aula ao vivo mensal</div>
+      <div class="price-includes">
+        <div class="price-include-item"><div class="price-check">✓</div>Módulo 0: Diagnóstico Guiado (20min)</div>
+        <div class="price-include-item"><div class="price-check">✓</div>Módulo 1: Bloqueio no Corpo (25min)</div>
+        <div class="price-include-item"><div class="price-check">✓</div>Módulo 2: Bloqueio no Casamento (25min)</div>
+        <div class="price-include-item"><div class="price-check">✓</div>Módulo 3: Bloqueio no Negócio (25min)</div>
+        <div class="price-include-item"><div class="price-check">✓</div>Módulo 4: O Próximo Passo (10min)</div>
+        <div class="price-include-item"><div class="price-check">✓</div>🎧 Áudio meditativo de reconexão</div>
+        <div class="price-include-item"><div class="price-check">✓</div>📄 PDF: 7 sinais do corpo pedindo socorro</div>
+        <div class="price-include-item"><div class="price-check">✓</div>🎙️ Aula ao vivo mensal Q&A</div>
+      </div>
+      <div class="price-de">De R$ 761 em valor total</div>
+      <div class="price-por">Por apenas</div>
+      <div class="price-value"><span>R$</span> 397</div>
+      <div class="price-parcel">ou 12x de R$ 39,30 no cartão</div>
+      <a href="URL_DO_CHECKOUT_AQUI" class="btn-primary" style="display:block;text-align:center;width:100%">
+        QUERO DESBLOQUEAR AGORA
+        <small>Acesso imediato após o pagamento</small>
+      </a>
+      <div class="price-guarantee">
+        <span class="price-guarantee-icon">🛡️</span>
+        <div><strong style="color:var(--green)">Garantia incondicional de 7 dias.</strong> Se por qualquer motivo você não ficar satisfeita, devolvemos 100% do valor sem perguntas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 11. FAQ ══ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Dúvidas</span><div class="eyebrow-line"></div></div>
+    <h2 class="section-title reveal">Perguntas <em class="style">frequentes</em></h2>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Como funciona o acesso ao produto? <span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Após o pagamento confirmado você recebe acesso imediato por e-mail. O conteúdo é 100% online, assiste no celular, tablet ou computador, no seu ritmo e horário.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Precisa ter um negócio para fazer o DESPERTE? <span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">O módulo de negócio faz mais sentido para quem já empreende ou quer empreender. Mas mesmo sem negócio formal, os módulos de corpo e casamento são completamente independentes e entregam resultado por si só.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">É para mulheres cristãs ou para qualquer mulher? <span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">O método tem base cristã e os valores da Dra. Aline permeiam todo o conteúdo — mas a ciência por trás (TCC, sexologia clínica, fisiologia) serve para qualquer mulher. Se você tem fé, vai se sentir completamente acolhida. Se não tem, o conteúdo técnico continua sólido.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Em quanto tempo vejo resultado? <span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">O DESPERTE foi desenhado para entregar alívio e clareza imediatos — cada módulo termina com uma entrega prática. A maioria das alunas sente o "clique" ainda durante os módulos, não depois.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">E se eu não gostar? <span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Você tem 7 dias de garantia incondicional. Basta enviar um e-mail e devolvemos 100% do valor pago, sem questionamentos e sem burocracia.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 12. CTA FINAL ══ -->
+<section class="final-cta">
+  <h2 class="final-cta-title reveal">
+    Você já esperou<br>
+    <span class="gold">tempo demais.</span>
+  </h2>
+  <p class="final-cta-sub reveal">
+    O bloqueio não some sozinho. Mas ele tem solução — e ela começa com um diagnóstico honesto de menos de 2 horas.
+  </p>
+  <div class="reveal">
+    <a href="URL_DO_CHECKOUT_AQUI" class="btn-primary">
+      SIM, QUERO DESBLOQUEAR AGORA
+      <small>R$ 397 · Acesso imediato · Garantia de 7 dias</small>
+    </a>
+    <span class="cta-sub">✝ Com fé · Com ciência · Com leveza — Dra. Aline Isnardi</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-name">Dra. Aline Isnardi</div>
+    <div class="footer-sub">Instituto AI · Alphaville · @draalineisnardi_oficial</div>
+    <div class="footer-legal">
+      Este produto não substitui acompanhamento terapêutico ou médico individualizado.<br>
+      © 2025 Instituto AI · Todos os direitos reservados.<br>
+      Este site não é afiliado ao Facebook, Instagram ou qualquer outra plataforma de mídia social.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
